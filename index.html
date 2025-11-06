@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NovaCraze - Premium Creative Design</title>
+<style>
+  /* Reset & base styles */
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0; padding: 0;
+    background: #000;
+    color: #fff;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+  img {
+    max-width: 100%;
+    border-radius: 12px;
+    display: block;
+  }
+  a {
+    color: #1E90FF;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+  a:hover, a:focus {
+    color: #d4af37;
+    outline: none;
+  }
+  button {
+    font-family: inherit;
+  }
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* HEADER */
+  header {
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    box-shadow: 0 3px 10px #111;
+  }
+  .logo img {
+    max-height: 50px;
+    border-radius: 8px;
+  }
+  nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+  }
+  nav li a {
+    color: #eee;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 6px;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  nav li a:hover, nav li a:focus {
+    background: linear-gradient(135deg, #1E90FF, #4169E1);
+    color: #fff;
+    outline: none;
+  }
+  .btn-get-started {
+    background: linear-gradient(135deg, #d4af37 0%, #f5e17a 100%);
+    border: none;
+    padding: 0.7rem 1.8rem;
+    font-weight: 900;
+    color: #000;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(212,175,55,0.7);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+  }
+  .btn-get-started:hover, .btn-get-started:focus {
+    background: linear-gradient(135deg, #f5e17a 0%, #d4af37 100%);
+    box-shadow: 0 10px 24px rgba(212,175,55,0.9);
+    outline: none;
+  }
+
+  /* HERO */
+  .hero {
+    background:
+      linear-gradient(135deg, #001f3fdd 20%, #003366dd 100%),
+      url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1400&q=80') no-repeat center/cover;
+    min-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem 1.5rem;
+    text-align: center;
+    color: #fff;
+    border-radius: 0 0 3rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-conic-gradient(
+      from 0deg,
+      rgba(212,175,55,0.15) 0deg 10deg,
+      transparent 10deg 20deg
+    );
+    opacity: 0.1;
+    pointer-events: none;
+    border-radius: 0 0 3rem 3rem;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+    margin: 0 auto;
+  }
+  .hero h1 {
+    font-size: 3.6rem;
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    margin-bottom: 1rem;
+    font-family: 'Segoe UI Black', Tahoma, Geneva, Verdana, sans-serif;
+    text-shadow: 0 0 10px #0008;
+  }
+  .hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2.5rem;
+    font-weight: 400;
+    text-shadow: 0 0 6px #0008;
+  }
+  .hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-weight: 700;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.25s ease;
+  }
+  .btn-view {
+    background: #1e90ff;
+    color: white;
+    box-shadow: 0 8px 22px #1e90ffcc;
+  }
+  .btn-view:hover,
+  .btn-view:focus {
+    background: #104e8b;
+    box-shadow: 0 10px 30px #104e8bcc;
+    outline: none;
+    transform: translateY(-3px);
+  }
+  .btn-hire {
+    background: linear-gradient(135deg, #d4af37 0%, #f5e17a 100%);
+    color: #000;
+    box-shadow: 0 10px 28px #d4af37cc;
+    font-weight: 900;
+  }
+  .btn-hire:hover,
+  .btn-hire:focus {
+    background: linear-gradient(135deg, #f5e17a 0%, #d4af37 100%);
+    box-shadow: 0 13px 32px #d4af37cc;
+    outline: none;
+    transform: translateY(-3px);
+  }
+
+  /* SECTION TITLES */
+  section h2 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: #d4af37;
+    text-align: center;
+    margin-bottom: 2rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* ABOUT */
+  #about {
+    background: #010518;
+    padding: 5rem 1.5rem 3rem;
+    display: flex;
+    gap: 3rem;
+    align-items: center;
+    flex-wrap: wrap;
+    border-radius: 3rem 3rem 0 0;
+    color: #eee;
+  }
+  #about .about-text {
+    flex: 1 1 400px;
+    font-size: 1.25rem;
+    line-height: 1.8;
+    font-weight: 400;
+  }
+  #about .about-img {
+    flex: 0 0 280px;
+    border-radius: 1.5rem;
+    overflow: hidden;
+    box-shadow: 0 15px 40px #d4af3733;
+  }
+  #about .about-img img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* SERVICES */
+  #services {
+    background: #000814;
+    padding: 4rem 1.5rem 6rem;
+    border-radius: 0 0 3rem 3rem;
+  }
+  #services .services-grid {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .service-card {
+    background: linear-gradient(135deg, #151f3a, #0a1240);
+    padding: 3rem 2rem;
+    border-radius: 1.5rem;
+    flex: 1 1 300px;
+    max-width: 320px;
+    box-shadow: 0 15px 40px #d4af3755;
+    color: #f0e6d2;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: default;
+  }
+  .service-card:hover,
+  .service-card:focus {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 50px #d4af37cc;
+    outline: none;
+  }
+  .icon {
+    font-size: 3.75rem;
+    margin-bottom: 1rem;
+    color: #d4af37;
+  }
+  .service-card h3 {
+    font-size: 1.6rem;
+    font-weight: 900;
+    margin-bottom: 0.8rem;
+  }
+  .service-card p {
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: #e8deb5;
+  }
+
+  /* PORTFOLIO */
+  #portfolio {
+    padding: 4rem 1.5rem;
+    background: linear-gradient(90deg, #000010, #05102d);
+    border-radius: 0 0 3rem 3rem;
+  }
+  #portfolio .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap: 2rem;
+  }
+  .portfolio-item {
+    border-radius: 1.5rem;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 15px 40px #d4af3733;
+    position: relative;
+    background-color: #111;
+    transition: transform 0.3s ease;
+  }
+  .portfolio-item:hover,
+  .portfolio-item:focus {
+    transform: translateY(-10px);
+    box-shadow: 0 25px 70px #d4af3788;
+    outline: none;
+  }
+  .portfolio-item img {
+    width: 100%;
+    display: block;
+    border-radius: 1.5rem;
+    transition: transform 0.3s ease;
+  }
+  .portfolio-item:hover img,
+  .portfolio-item:focus img {
+    transform: scale(1.07);
+  }
+  .portfolio-item::after {
+    content: "View";
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: linear-gradient(135deg, #d4af37cc, #f5e17acc);
+    color: #000;
+    font-weight: 900;
+    padding: 0.8rem 0;
+    font-size: 1.3rem;
+    text-align: center;
+    border-radius: 0 0 1.5rem 1.5rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .portfolio-item:hover::after,
+  .portfolio-item:focus::after {
+    opacity: 1;
+  }
+
+  /* CONTACT */
+  #contact {
+    background: #000;
+    padding: 4rem 1.5rem 6rem;
+    text-align: center;
+  }
+  #contact p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 400;
+  }
+  form {
+    max-width: 480px;
+    margin: 0 auto;
+    display: grid;
+    gap: 1.5rem;
+    text-align: left;
+  }
+  label {
+    font-weight: 700;
+    color: #d4af37;
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  input, textarea {
+    padding: 0.75rem 1rem;
+    border-radius: 0.8rem;
+    border: none;
+    font-size: 1rem;
+    font-family: inherit;
+    background: #111;
+    color: #eee;
+    box-shadow: inset 0 0 10px #d4af3755;
+    transition: box-shadow 0.3s ease;
+    resize: vertical;
+  }
+  input:focus, textarea:focus {
+    outline: none;
+    box-shadow: 0 0 14px #d4af37cc;
+    background: #222;
+  }
+  button[type="submit"] {
+    margin-top: 1rem;
+    font-weight: 900;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, #d4af37 0%, #f5e17a 100%);
+    color: #000;
+    border: none;
+    border-radius: 1.2rem;
+    font-size: 1.25rem;
+    cursor: pointer;
+    box-shadow: 0 10px 30px #d4af3755;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+    user-select: none;
+  }
+  button[type="submit"]:hover,
+  button[type="submit"]:focus {
+    background: linear-gradient(135deg, #f5e17a 0%, #d4af37 100%);
+    box-shadow: 0 12px 40px #d4af3788;
+    outline: none;
+  }
+  .social-links {
+    margin-top: 3rem;
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+  }
+  .social-links a {
+    font-size: 2.4rem;
+    color: #d4af37;
+    transition: color 0.3s ease, transform 0.25s ease;
+  }
+  .social-links a:hover,
+  .social-links a:focus {
+    color: #fff;
+    transform: scale(1.15);
+    outline: none;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #000;
+    color: #eee;
+    font-size: 0.9rem;
+    padding: 1rem 1.5rem;
+    text-align: center;
+    user-select: none;
+  }
+  footer .footer-links {
+    margin: 0.6rem 0;
+  }
+  footer .footer-links a {
+    margin: 0 0.7rem;
+    color: #aaa;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+  }
+  footer .footer-links a:hover,
+  footer .footer-links a:focus {
+    color: #d4af37;
+    outline: none;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    header {
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    nav ul {
+      gap: 1.2rem;
+      justify-content: center;
+      width: 100%;
+    }
+    .hero h1 {
+      font-size: 2.8rem;
+    }
+    .hero-buttons {
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+    #about {
+      flex-direction: column;
+      text-align: center;
+    }
+    #about .about-img {
+      width: 70vw;
+      margin-top: 1.5rem;
+    }
+    #services .services-grid {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>
+<!-- Font Awesome for social icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" rel="stylesheet" />
+</head>
+<body>
+
+<header role="banner" aria-label="Primary navigation and branding">
+  <div class="logo" aria-label="NovaCraze design brand logo">
+    <!-- Logo image below: replace the src with your own if needed -->
+    <img src="C:\Users\pc\Downloads\Gemini_Generated_Image_43ogfy43ogfy43og.png" alt="NovaCraze Logo" />
+  </div>
+  <nav role="navigation" aria-label="Main navigation">
+    <ul>
+      <li><a href="#home" tabindex="0">Home</a></li>
+      <li><a href="#about" tabindex="0">About</a></li>
+      <li><a href="#services" tabindex="0">Services</a></li>
+      <li><a href="#portfolio" tabindex="0">Portfolio</a></li>
+      <li><a href="#contact" tabindex="0">Contact</a></li>
+    </ul>
+  </nav>
+  <button class="btn-get-started" aria-label="Get started with NovaCraze">Get Started</button>
+</header>
+
+<section id="home" class="hero" role="region" aria-labelledby="hero-heading">
+  <div class="hero-content container">
+    <h1 id="hero-heading" tabindex="0">Ignite Your Brand with Creative Power.</h1>
+    <p tabindex="0">We craft stunning logos, posters, and websites to elevate your brand identity.</p>
+    <div class="hero-buttons">
+      <a href="#portfolio" class="btn btn-view" aria-label="View our work">View Our Work</a>
+      <a href="#contact" class="btn btn-hire" aria-label="Hire NovaCraze">Hire Us</a>
+    </div>
+  </div>
+</section>
+
+<section id="about" role="region" aria-labelledby="about-heading">
+  <div class="container" style="display:flex;align-items:center;gap:3rem;flex-wrap: wrap;">
+    <div class="about-text" style="flex:1 1 400px;">
+      <h2 id="about-heading">Who We Are.</h2>
+      <p tabindex="0">At NovaCraze, we believe creativity fuels success. We blend design and innovation to help businesses stand out with unique, professional, and impactful visuals.</p>
+    </div>
+    <div class="about-img" style="flex:0 0 280px;">
+      <img src="https://cdn-icons-png.flaticon.com/512/861/861832.png" alt="Creative teamwork illustration" loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<section id="services" role="region" aria-labelledby="services-heading">
+  <h2 id="services-heading">Our Creative Services.</h2>
+  <div class="container services-grid">
+    <article class="service-card" tabindex="0" aria-label="Logo Design service">
+      <div class="icon">&#128396;</div>
+      <h3>Logo Design</h3>
+      <p>Crafting unique brand identities.</p>
+    </article>
+    <article class="service-card" tabindex="0" aria-label="Poster Design service">
+      <div class="icon">&#127919;</div>
+      <h3>Poster Design</h3>
+      <p>Creating visually stunning promotional materials.</p>
+    </article>
+    <article class="service-card" tabindex="0" aria-label="Website Design service">
+      <div class="icon">&#128187;</div>
+      <h3>Website Design</h3>
+      <p>Building modern, responsive, and user-friendly websites.</p>
+    </article>
+  </div>
+</section>
+
+<section id="portfolio" role="region" aria-labelledby="portfolio-heading">
+  <h2 id="portfolio-heading">Our Work.</h2>
+  <div class="container portfolio-grid" aria-live="polite">
+    <a href="https://via.placeholder.com/600x400/000000/ffffff?text=Logo+Design" class="portfolio-item" tabindex="0" aria-label="Portfolio item Logo Design">
+      <img src="https://via.placeholder.com/600x400/000000/ffffff?text=Logo+Design" alt="Logo Design sample" />
+    </a>
+    <a href="https://via.placeholder.com/600x400/001f3f/ffffff?text=Poster+Design" class="portfolio-item" tabindex="0" aria-label="Portfolio item Poster Design">
+      <img src="https://via.placeholder.com/600x400/001f3f/ffffff?text=Poster+Design" alt="Poster Design sample" />
+    </a>
+    <a href="https://via.placeholder.com/600x400/111111/ffd700?text=Website+Design" class="portfolio-item" tabindex="0" aria-label="Portfolio item Website Design">
+      <img src="https://via.placeholder.com/600x400/111111/ffd700?text=Website+Design" alt="Website Design sample" />
+    </a>
+  </div>
+</section>
+
+<section id="contact" role="region" aria-labelledby="contact-heading">
+  <div class="container">
+    <h2 id="contact-heading">Let's Work Together.</h2>
+    <p tabindex="0">Ready to elevate your brand? Reach out to NovaCraze today.</p>
+    <form action="https://formspree.io/f/mwkzeblk" method="POST" aria-label="Contact form to send message">
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" required placeholder="Your full name" />
+
+      <label for="email">Email</label>
+      <input id="email" name="_replyto" type="email" required placeholder="your.email@example.com" />
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="5" required placeholder="Write your message here..."></textarea>
+
+      <button type="submit" aria-label="Send message">Send Message</button>
+    </form>
+    <div class="social-links" aria-label="Social media links">
+      <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://behance.net" target="_blank" rel="noopener" aria-label="Behance"><i class="fab fa-behance"></i></a>
+      <a href="https://dribbble.com" target="_blank" rel="noopener" aria-label="Dribbble"><i class="fab fa-dribbble"></i></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container" style="display:flex; justify-content: space-between; flex-wrap: wrap; align-items: center;">
+    <small>© 2025 NovaCraze | Designed with passion.</small>
+    <nav aria-label="Footer navigation">
+      <ul style="display:flex;gap:1rem; list-style:none; padding:0; margin:0;">
+        <li><a href="#home" tabindex="0">Home</a></li>
+        <li><a href="#about" tabindex="0">About</a></li>
+        <li><a href="#services" tabindex="0">Services</a></li>
+        <li><a href="#portfolio" tabindex="0">Portfolio</a></li>
+        <li><a href="#contact" tabindex="0">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+
+<!-- Load FontAwesome for social icons -->
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+</body>
+</html>
